@@ -1,7 +1,4 @@
-Extraction method:
-1. Downloaded the chart HTML and found an embedded JS object with labels and bucket values (1 bucket = 1000 USD)
-2. Mapped each date code to bucket*1000 for exact revenue.
-3. Used the assignment ID as required.
---
-Script used:
-python3 -c "import base64, json; points = [ ('D01', 20), ('D02', 5), ('D03', 10), ('D04', 8), ('D05', 10), ('D06', 10), ('D07', 20), ('D08', 8), ('D09', 14), ('D10', 11), ('D11', 5), ('D12', 14) ]; result = {label: bucket*1000 for label, bucket in points}; print(json.dumps(result))"
+1. Fetched the assignment chart page and obtained the exact values from the in-page JavaScript object.
+2. The 'bucket' values for each date correspond to thousands of dollars, as shown by the chart y-axis.
+3. Mapped each date label (D01 to D12) to its exact integer revenue value (bucket * 1000).
+4. Constructed report.json as per instructions.
