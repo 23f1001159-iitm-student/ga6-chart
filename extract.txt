@@ -1,15 +1,18 @@
-Extraction method:
+# Extraction process
+Extracted from HTML JSON in chart script (points/bucket keys, 1 bucket = 1000$):
 
-The chart SVG/JavaScript included exact per-date values as `bucket` fields. These buckets multiplied by 1000 (since axis showed 0k, 25k...) matched the real whole-dollar revenues.
+LABELS and BUCKETS:
+D01: 20
+D02: 5
+D03: 10
+D04: 8
+D05: 10
+D06: 10
+D07: 20
+D08: 8
+D09: 14
+D10: 11
+D11: 5
+D12: 14
 
-Script used Python, see below snippet:
-
-```
-buckets = {"D01":20,"D02":5,"D03":10,"D04":8,"D05":10,"D06":10,"D07":20,"D08":8,"D09":14,"D10":11,"D11":5,"D12":14}
-values = {k: v * 1000 for k, v in buckets.items()}
-report = {"assignment":"acd0825762cd919ed10b7bdc", "values": values}
-with open('report.json', 'w') as f:
-    import json; json.dump(report, f, indent=2)
-```
-
-All bucket counts and axis logic checked against chart HTML/JS source. No guessing or visual estimation used.
+Script: see report.json for values (value = bucket*1000)
